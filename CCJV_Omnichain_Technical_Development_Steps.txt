@@ -1,0 +1,661 @@
+CCJV / OMNICHAIN TECHNICAL DEVELOPMENT DOCUMENT
+Step-by-Step Technical Record of the System Developed
+
+1. PURPOSE OF THE SYSTEM
+
+The system developed is an Omnichain / CCJV operational runtime architecture intended to connect blockchain-based identity, token economics, vault storage, Avalanche proof anchoring, ERP modules, realtime notifications, governance, replay, and multi-tenant enterprise operations into one federated platform.
+
+The purpose is to move beyond isolated WordPress plugins and isolated ERP systems by creating a shared operational machine where each ERP can inherit common runtime services from CCJV. The intended result is a federation model in which every ERP becomes a connected execution domain rather than a separate standalone application.
+
+2. CORE CONCEPT DEVELOPED
+
+The core concept developed was that CCJV acts as the central operational runtime host, while sector ERPs act as federated nodes. CCJV supplies common infrastructure services such as wallet identity, token-gating, treasury, vault, replay, queueing, observability, governance, websocket communication, calendar federation, and nervous-system signaling.
+
+Each ERP is expected to connect to CCJV through an injector package. The injector registers the ERP, announces its capabilities, connects it to shared runtime services, and allows module events to flow back into CCJV.
+
+3. INITIAL RUNTIME BREAKDOWN
+
+The CCJV system was broken into a series of runtime layers:
+
+1. Core Runtime
+2. SIWE Wallet Identity Runtime
+3. ERC20 Treasury Runtime
+4. Vault Runtime
+5. Avalanche Anchor Runtime
+6. Queue Runtime
+7. Replay Runtime
+8. Tenant Isolation Runtime
+9. UX Runtime
+10. Governance Runtime
+11. Observability Runtime
+12. Operational Proving Runtime
+13. ERP Federation Runtime
+14. Full Convergence Runtime
+15. Calendar Federation Runtime
+16. Nervous System Runtime
+17. Theme / Frontend Runtime
+18. ERP Injector Runtime
+
+4. STEP 1 — CORE RUNTIME
+
+The Core Runtime was defined as the foundation of CCJV. It is responsible for common runtime bootstrapping, REST API exposure, tenant/workspace identity, event persistence, correlation IDs, replay IDs, and federation registration.
+
+Developed elements included:
+- WordPress plugin bootstrap structure
+- activation hook pattern
+- runtime event table
+- REST status endpoint
+- REST event endpoint
+- admin page structure
+- basic worker file pattern
+- PM2 ecosystem file pattern
+- runtime feature registration
+
+Operational intention:
+The Core Runtime is supposed to be the first installed component on ccjv.ca. It should create the minimum shared operating layer on which all other subsystems depend.
+
+5. STEP 2 — SIWE WALLET IDENTITY RUNTIME
+
+The SIWE Runtime was defined to handle Sign-In With Ethereum and wallet-based identity.
+
+Expected responsibilities:
+- nonce lifecycle
+- MetaMask signature verification
+- JWT issuance
+- JWT refresh
+- tenant-bound sessions
+- workspace-bound sessions
+- RBAC enforcement
+- ABAC enforcement
+- wallet audit history
+- replay-safe authentication events
+
+Developed elements included:
+- SIWE runtime package structure
+- REST status endpoint
+- event persistence base
+- feature declarations for nonce lifecycle and wallet authentication
+- worker structure
+
+Important limitation:
+The generated package foundation does not yet contain full production EIP-4361 cryptographic verification. A production implementation must add real signature recovery, nonce storage, expiration handling, replay protection, JWT signing, and role synchronization.
+
+6. STEP 3 — ERC20 TREASURY RUNTIME
+
+The ERC20 Treasury Runtime was defined as the economic enforcement engine.
+
+Expected responsibilities:
+- token gate verification
+- balanceOf checks
+- allowance checks
+- approve flow
+- transferFrom execution
+- token/module/month billing
+- subscription lifecycle
+- delinquency lockout
+- tenant treasury ledger
+- vault view/download fees
+- vault upload rewards
+- treasury websocket updates
+- treasury replay persistence
+
+Developed elements included:
+- treasury runtime package structure
+- runtime ledger table pattern
+- REST event endpoint
+- feature declarations for token gate and module fee logic
+- treasury worker structure
+
+Important limitation:
+The package foundation does not yet execute real on-chain transfers. Production completion requires ethers.js or equivalent blockchain service integration, contract ABI handling, signer service, nonce management, RPC configuration, transaction retry, and confirmation tracking.
+
+7. STEP 4 — VAULT RUNTIME
+
+The Vault Runtime was defined as the evidence and file persistence layer.
+
+Expected responsibilities:
+- encrypted uploads
+- file hashing
+- chain-of-custody
+- vault explorer
+- upload rewards
+- view fees
+- download fees
+- tenant/workspace enforcement
+- proof attachment
+- retention policies
+- replay-linked vault records
+- export validation
+
+Developed elements included:
+- vault runtime package structure
+- feature declarations for encrypted uploads and rewards
+- event persistence foundation
+- vault economics linkage concept
+- worker structure
+
+Important limitation:
+The foundation does not yet include full MinIO/S3 object storage, real encryption pipeline, binary upload handling, secure download controller, or paid-access enforcement. These must be added for production.
+
+8. STEP 5 — AVALANCHE ANCHOR RUNTIME
+
+The Avalanche Anchor Runtime was defined to create blockchain proof continuity.
+
+Expected responsibilities:
+- Merkle batching
+- anchor queue worker
+- Avalanche RPC integration
+- transaction hash persistence
+- Snowtrace verification
+- QR proof certificates
+- retry/recovery logic
+- replay-linked proof attachment
+
+Developed elements included:
+- anchor runtime package structure
+- feature declarations for Merkle batching and anchoring
+- event persistence base
+- worker pattern
+
+Important limitation:
+The package does not yet perform live Avalanche transactions. Production requires a signer service, Avalanche RPC endpoint, transaction builder, Merkle tree implementation, transaction persistence, confirmation tracking, and verification certificate generator.
+
+9. STEP 6 — QUEUE RUNTIME
+
+The Queue Runtime was defined as the durable worker and background execution system.
+
+Expected responsibilities:
+- Redis queue persistence
+- BullMQ durable jobs
+- billing workers
+- vault workers
+- replay workers
+- anchor workers
+- retry orchestration
+- dead-letter queues
+- PM2 persistence
+- queue telemetry
+- queue replay recovery
+
+Developed elements included:
+- queue runtime package structure
+- PM2 worker file pattern
+- feature declarations for Redis, retries, and dead-letter behavior
+- REST status/event base
+
+Important limitation:
+The foundation does not yet include full BullMQ queue definitions, Redis persistence configuration, job processors, retry policies, dead-letter recovery, or queue proving.
+
+10. STEP 7 — REPLAY RUNTIME
+
+The Replay Runtime was defined as the operational memory and reconstruction layer.
+
+Expected responsibilities:
+- event sourcing
+- durable event capture
+- replay reconstruction
+- workflow reconstruction
+- failure recovery
+- replay timelines
+- replay integrity verification
+- replay websocket propagation
+- replay observability
+
+Developed elements included:
+- replay runtime package structure
+- event table foundations
+- replay ID model
+- feature declarations for reconstruction and recovery
+- worker pattern
+
+Important limitation:
+The generated foundation does not yet reconstruct full workflow state. Production requires a deterministic event schema, snapshotting, replay restoration algorithms, causality chains, idempotent restoration, and verification tests.
+
+11. STEP 8 — TENANT ISOLATION RUNTIME
+
+The Tenant Isolation Runtime was defined to enforce boundaries between tenants and workspaces.
+
+Expected responsibilities:
+- tenant-scoped database queries
+- workspace-scoped records
+- tenant REST enforcement
+- websocket channel isolation
+- treasury ledger isolation
+- vault object isolation
+- replay isolation
+- observability isolation
+- cross-tenant leak tests
+
+Developed elements included:
+- tenant isolation package structure
+- tenant/workspace fields in event storage
+- feature declarations
+- REST/event endpoint base
+
+Important limitation:
+The current foundations do not fully enforce every query, file, websocket, and treasury operation by tenant scope. Production requires middleware, repository-level guards, request validation, websocket channel guards, and automated leak tests.
+
+12. STEP 9 — UX RUNTIME
+
+The UX Runtime was defined as the operational interface layer.
+
+Expected responsibilities:
+- Command Center
+- Super Admin dashboard
+- Tenant dashboard
+- User dashboard
+- Treasury cockpit
+- Vault explorer
+- Replay UI
+- Governance UI
+- Observability dashboards
+- module workspace UI
+- realtime websocket updates
+- mobile-first operational UX
+
+Developed elements included:
+- UX runtime package structure
+- admin page base
+- feature declarations
+- dashboard concept
+
+Important limitation:
+The generated foundation is not a completed React/Vite enterprise dashboard. Production requires real React components, state management, websocket hooks, compiled frontend assets, routing, permission-aware UI, and live API integration.
+
+13. STEP 10 — GOVERNANCE RUNTIME
+
+The Governance Runtime was defined as the policy and decision-making layer.
+
+Expected responsibilities:
+- proposal lifecycle
+- tenant voting
+- policy versioning
+- module policy enforcement
+- operational approvals
+- governance replay linkage
+- governance audit
+- websocket propagation
+
+Developed elements included:
+- governance runtime package structure
+- feature declarations
+- event persistence base
+
+Important limitation:
+Production requires real proposal tables, voting rules, quorum logic, policy execution, tenant-specific governance scopes, and replay-linked governance state.
+
+14. STEP 11 — OBSERVABILITY RUNTIME
+
+The Observability Runtime was defined to provide operational visibility.
+
+Expected responsibilities:
+- Prometheus metrics
+- Grafana dashboards
+- Loki logging
+- OpenTelemetry traces
+- telemetry correlation IDs
+- runtime health
+- worker logs
+- queue telemetry
+- treasury telemetry
+- vault telemetry
+- replay telemetry
+- anomaly alerts
+
+Developed elements included:
+- observability package structure
+- feature declarations
+- event and health endpoint base
+- worker log pattern
+
+Important limitation:
+The generated package does not deploy Prometheus, Grafana, Loki, or OpenTelemetry collectors. Production requires exporters, instrumentation middleware, trace propagation, dashboards, and alert rules.
+
+15. STEP 12 — OPERATIONAL PROVING RUNTIME
+
+The Operational Proving Runtime was defined as the validation layer.
+
+Expected responsibilities:
+- SIWE tests
+- token billing tests
+- vault anchor tests
+- replay recovery tests
+- tenant isolation load tests
+- websocket reconnect tests
+- queue durability tests
+- failover proving
+- chaos testing
+- load testing
+
+Developed elements included:
+- proving runtime package structure
+- feature declarations
+- worker pattern
+
+Important limitation:
+Production requires real k6 tests, integration tests, failure simulation, replay verification, websocket reconnect proving, treasury transaction proving, and report generation.
+
+16. STEP 13 — ERP FEDERATION RUNTIME
+
+The ERP Federation Runtime was defined to connect all ERPs into CCJV.
+
+Expected responsibilities:
+- ERP registry
+- ERP auto-registration
+- adapter standard
+- capability exchange
+- runtime inheritance
+- schema synchronization
+- treasury federation
+- vault federation
+- replay federation
+- observability federation
+- websocket federation
+- governance federation
+- calendar federation
+- nervous-system participation
+
+Developed ERP list included:
+- Impensa
+- AquaCoin
+- Vehiculum
+- Educatio
+- Sanitas
+- LandBankCoin
+- Qing Coin
+- Plasticus
+- Ingenium
+- Industria
+- Constructum
+- Manufactura
+- Cattle Chain
+- Cibus
+- Energy Chain
+- AltaCoin
+- Tatanka Tawowin
+- Iter
+- Pecunia
+- Aediles
+- Lex
+- Surge Symposia
+- Space Assets
+- Pro Bo Sports
+- Citizen James
+- Workers First
+- QCN Wealth
+- Defensio
+- Empowerment
+- TVYou
+- RadioYou
+- Cultura
+- Free Assembly
+- One World Coin
+- Generic ERP
+
+Developed elements included:
+- ERP federation package structure
+- ERP registry manifests
+- runtime inheritance declarations
+- federation status/event endpoint base
+
+Important limitation:
+Production requires live handshake between ERP and CCJV, authentication of ERP identity, schema migration synchronization, capability validation, and runtime event propagation.
+
+17. STEP 14 — FULL CONVERGENCE RUNTIME
+
+The Full Convergence Runtime was defined as a unification layer.
+
+Expected responsibilities:
+- treasury convergence
+- vault convergence
+- replay convergence
+- websocket convergence
+- observability convergence
+- ERP inheritance convergence
+- runtime synchronization
+
+Developed elements included:
+- convergence package structure
+- feature declarations
+- event persistence base
+
+Important limitation:
+Production requires actual orchestration logic connecting the independent services, not only declaring their inheritance.
+
+18. STEP 15 — CALENDAR FEDERATION RUNTIME
+
+The Calendar Federation Runtime was defined as the streaming scheduling and notification layer.
+
+Expected responsibilities:
+- module-driven event streaming
+- realtime notifications
+- websocket event propagation
+- replay-linked calendar events
+- governance scheduling
+- treasury reminders
+- workflow scheduling
+- cross-ERP institutional event federation
+
+Developed elements included:
+- calendar federation package structure
+- feature declarations
+- event model foundation
+
+Important limitation:
+Production requires real event tables, ICS support, recurring event logic, reminder workers, notification channels, websocket calendar streams, and module calendar hooks.
+
+19. STEP 16 — NERVOUS SYSTEM RUNTIME
+
+The Nervous System Runtime was defined as the operational signaling and coordination layer.
+
+Expected responsibilities:
+- distributed operational signaling
+- realtime federation orchestration
+- autonomous escalation routing
+- institutional anomaly signaling
+- AI operational recommendation streams
+- distributed continuity arbitration
+- sovereign operational coordination mesh
+
+Developed elements included:
+- nervous-system package structure
+- feature declarations
+- worker base
+- event signal concept
+
+Important limitation:
+Production requires real signal routing, anomaly detection, escalation workflows, recommendation services, arbitration logic, and cross-runtime orchestration.
+
+20. STEP 17 — THEME / FRONTEND RUNTIME
+
+The Theme / Frontend Runtime was defined as the public-facing SaaS and onboarding layer.
+
+Expected responsibilities:
+- public frontend
+- onboarding
+- wallet connect
+- SIWE login
+- token gate UX
+- ERP marketplace
+- tenant routing
+- pricing runtime
+- governance pages
+- mobile-first React/Vite frontend
+
+Developed elements included:
+- frontend package structure
+- feature declarations
+- admin/status base
+
+Important limitation:
+Production requires completed theme assets, compiled React/Vite build, page templates, onboarding flows, wallet integration UI, and live runtime API integration.
+
+21. STEP 18 — ERP INJECTOR RUNTIME
+
+The ERP Injector Runtime was developed as the ERP-side convergence package.
+
+Expected responsibilities:
+- ERP auto-registration
+- CCJV federation handshake
+- runtime inheritance injection
+- websocket federation hooks
+- treasury federation hooks
+- vault federation hooks
+- replay federation hooks
+- observability federation hooks
+- governance federation hooks
+- calendar federation hooks
+- nervous-system signaling hooks
+- token gate verification
+- token/module/month fees
+- vault upload rewards
+- vault view/download fees
+- event sourcing
+- proof attachment
+- tenant/workspace enforcement
+- telemetry correlation IDs
+- operational proving hooks
+
+A later fixed version was created to avoid interpreter/shebang failures. It removed shell interpreter assumptions and used a WordPress-safe plugin structure.
+
+Important limitation:
+The injector foundation can register and structure federation behavior, but production requires real remote CCJV communication, secure API credentials, signed federation messages, live websocket channels, treasury execution, and replay synchronization.
+
+22. INFRASTRUCTURE TARGET IDENTIFIED
+
+The current WHC deployment target was identified as:
+
+- WordPress
+- PHP 8.3
+- Redis
+- PM2 Node workers
+- WebSocket proxy
+- MySQL/PostgreSQL availability
+- Node.js runtime
+- outbound HTTPS access
+
+Docker/Kubernetes orchestration was deferred because WHC indicated Docker-based orchestration is not officially supported on the VPS platform. The correct near-term launch path is therefore a WordPress + PHP + Redis + PM2 + WebSocket proxy architecture.
+
+23. COMBINED RUNTIME ATTEMPT
+
+A combined package was discussed as:
+
+CCJV-UNIFIED-CIVILIZATION-RUNTIME.zip
+
+Intended to combine:
+- Core
+- SIWE
+- ERC20 Treasury
+- Vault
+- Avalanche Anchor
+- Queue
+- Replay
+- Tenant Isolation
+- UX
+- Governance
+- Observability
+- Proving
+- ERP Federation
+- Full Convergence
+- Calendar Federation
+- Nervous System
+- Theme Frontend
+
+Important conclusion:
+A combined ZIP should only be assembled after each subsystem is individually operational and verified. Otherwise the unified package hides failures and makes debugging difficult.
+
+24. KEY ARCHITECTURAL CORRECTION
+
+A major correction was identified:
+
+The project had drifted into architectural convergence without full operational convergence.
+
+This means:
+- many layers were defined
+- many runtime names were created
+- many package structures were generated
+- many feature declarations were added
+
+But the underlying infrastructure remained incomplete:
+- real PostgreSQL schemas
+- real Redis durability
+- real queue workers
+- real websocket synchronization
+- real SIWE cryptography
+- real ERC20 transaction execution
+- real signer services
+- real Avalanche anchoring
+- real replay reconstruction
+- real telemetry pipelines
+- real MinIO object storage
+- real OpenTelemetry propagation
+- real Prometheus/Grafana/Loki deployment
+- real integration testing
+- real operational proving
+
+25. FINAL REQUIRED BUILD ORDER
+
+The corrected build order is:
+
+1. Core Runtime + DB persistence
+2. Redis durable queues
+3. PM2 worker orchestration
+4. WebSocket federation
+5. SIWE cryptographic authentication
+6. ERC20 treasury execution
+7. Vault object storage
+8. Avalanche anchoring
+9. Replay reconstruction
+10. Observability stack
+11. Governance runtime
+12. Nervous system runtime
+13. ERP federation
+14. ERP injector deployment
+15. Operational UX
+16. Operational proving
+17. Unified convergence packaging
+
+26. CURRENT STATE SUMMARY
+
+The developed system currently consists of:
+- a complete architectural doctrine
+- subsystem definitions
+- runtime package foundations
+- plugin structures
+- REST endpoint patterns
+- database table patterns
+- worker file patterns
+- ERP registry declarations
+- injector foundation
+- unified runtime concept
+- infrastructure-first correction prompt
+
+It does not yet constitute a finished production operational machine.
+
+27. NEXT DEVELOPMENT PHASE
+
+The next development phase must stop creating symbolic ZIPs and instead build one real subsystem at a time.
+
+The first real subsystem should be:
+
+ccjv-core-runtime
+
+It must include:
+- real schema migrations
+- real REST controllers
+- real event persistence
+- real tenant/workspace model
+- real health checks
+- real configuration screen
+- real worker startup
+- real Redis check
+- real deployment validation
+- real test output
+
+Only after that operates should SIWE, ERC20, Vault, Anchor, Queue, Replay, and the rest be built.
+
+28. FINAL TECHNICAL CONCLUSION
+
+The project has produced a detailed Omnichain/CCJV operational architecture and a set of runtime foundations. The next step is infrastructure-first operational reconstruction. The system should now be rebuilt from the bottom up, beginning with Core Runtime, then persistence, queues, websocket federation, identity, treasury, vault, anchoring, replay, observability, governance, nervous-system signaling, ERP federation, and operational proving.
+
+The goal is no longer to generate more named packages. The goal is to turn each named package into an independently deployable, testable, persistent, recoverable, observable runtime service.
